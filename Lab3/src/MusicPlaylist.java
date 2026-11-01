@@ -116,7 +116,7 @@ public class MusicPlaylist {
             System.out.println("Playlist is empty.");
         }
         // If current is not null and current.prev exists,
-        if(current!=null&&current.next!=null){
+        if(current!=null&&current.prev!=null){
             // move current to current.prev.
             current=current.prev;
             System.out.println("Playing: "+current.title);
