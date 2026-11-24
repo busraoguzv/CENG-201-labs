@@ -30,7 +30,7 @@ public class Bank {
         }
 
         // Step 3: Create a watting Queue object.
-        Queue waiting=new Queue();
+        waitingQueue=new Queue();
     }
 
     public void arrive(String customerName) {
@@ -39,53 +39,73 @@ public class Bank {
         System.out.println("Customer " + customerName + " arrived.");
 
         // Step 2: Search for an available teller.
-        int avaliableLetter=-1;
+        int avaliableTeller=-1;
         for(int i=0;i< tellers.length;i++){
             if(tellers[i]==null){
-                //         An available teller has a null value.
-                avaliableLetter=i;
+                //  An available teller has a null value.
+                avaliableTeller=i;
                 break;
             }
         }
 
         // Step 3: If an available teller is found:
-        if(avaliableLetter!=-1){
+        if(avaliableTeller!=-1){
             //         - Assign the customer to that teller.
-            tellers[avaliableLetter]=customerName;
+            tellers[avaliableTeller]=customerName;
             //         - Display the teller assignment message. (Ex: customerName + " is assigned to Teller " + (i + 1) + ".")
-            System.out.println(customerName + " is assigned to Teller " + (avaliableLetter + 1) + ".");
+            System.out.println(customerName + " is assigned to Teller " + (avaliableTeller + 1) + ".");
         }else{
             // Step 4: Otherwise:
-            //         - Add the customer to waitingQueue using enqueue().
+            //   - Add the customer to waitingQueue using enqueue().
             System.out.println("All tellers are busy.");
             waitingQueue.enqueue(customerName);
-            //         - Display a waiting message. (Ex: customerName + " joins the waiting queue.")
+            //   - Display a waiting message. (Ex: customerName + " joins the waiting queue.")
             System.out.println( customerName + " joins the waiting queue.");
         }
+        System.out.println("Teller " + customerName + " is arrived.");
     }
 
     public void completeTransaction(int tellerNumber) {
 
-        // Step 1: Check whether tellerNumber is between 1 and 3. If not, return and print a message "Invalid teller number!"
+        // Step 1: Check whether tellerNumber is between 1 and 3.
+        if(tellerNumber<1 || tellerNumber>3){
+            // If not, return and print a message "Invalid teller number!"
+            System.out.println("Invalid teller number!");
+            return;
+        }
 
-        //Step 2: Check whether the teller is already available. İf (tellers[index] == null) then print a message "Teller " + tellerNumber + " is already available."
+        //Step 2: Check whether the teller is already available.
+        // İf (tellers[index] == null) then print a message "Teller " + tellerNumber + " is already available."
+        //must be index--->number-1
+        int tellerIndex=tellerNumber-1;
+        if(tellers[tellerIndex]==null){
+            System.out.println("Teller " + tellerNumber + " is already available.");
+            return;
+        }
 
-
-        // Step 3: Display the completed customer's name. (Ex: "Teller " + tellerNumber + " completed " + tellers[index] + "'s transaction.")
+        // Step 3: Display the completed customer's name.
+        // (Ex: "Teller " + tellerNumber + " completed " + tellers[index] + "'s transaction.")
+        System.out.println("Teller " + tellerNumber + " completed " + tellers[tellerIndex] + "'s transaction.");
 
         // Step 4: Set the selected teller position to null.
+        tellers[tellerIndex]=null;
 
         // Step 5: Call assignNextCustomer(tellerNumber) for that teller.
+        assignNextCustomer(tellerNumber);
     }
 
     public void assignNextCustomer(int tellerNumber) {
-
+        int index=tellerNumber-1;
         // Step 1: Check whether there are customers waiting. (empty)
-
-        // Step 2: If it is not empty: (!waitingQueue.isEmpty())
-        //         - Create a String nextCustomer and Remove it from the queue using dequeue().
-        //         - Assign that customer to the available teller.
-        //         - Display the assignment message. (Ex: nextCustomer + " is assigned to Teller " + tellerNumber + ".")
+        if(!waitingQueue.isEmpty()){
+            // Step 2: If it is not empty: (!waitingQueue.isEmpty())
+            //- Create a String nextCustomer and Remove it from the queue using dequeue().
+            String nextCustomer=waitingQueue.dequeue();
+            // - Assign that customer to the available teller.
+            tellers[index]=nextCustomer;
+            //         - Display the assignment message. (Ex: nextCustomer + " is assigned to Teller " + tellerNumber + ".")
+            System.out.println(nextCustomer + " is assigned to Teller " + tellerNumber + ".");
+        }
     }
 
     public void displayStatus() {
