@@ -1,9 +1,9 @@
 package Exercise2;
 
 /**
- * Your Name:        _________________
- * Your Student ID:  _________________
- * Your Date:        _________________
+ * Your Name:        Hanife Büşra Oğuz
+ * Your Student ID:  240444012
+ * Your Date:        16.11.2026
  *
  * The Bank class manages three tellers and one waiting queue.
 

@@ -2,9 +2,9 @@ package Exercise2;
 
 /**
  * Node.java
- * Your Name:        __________________
- * Your Student ID:  __________________
- * Your Date:        __________________
+ * Your Name:        Hanife Büşra Oğuz
+ * Your Student ID:  240444012
+ * Your Date:        16.11.2026
  */
 
 public class Node {
