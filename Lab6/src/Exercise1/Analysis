@@ -1,0 +1,25 @@
+1)What is the current page after each operation? Operation Current page Initial state
+
+Visit Google
+Visit YouTube
+Go back
+Visit Facebook
+Go back
+Go forward
+Visit StackOverflow
+Answer1:It will be StackOverflow
+
+2)What happens to the forward stack when a new page is visited?
+Answer2:It will be cleaned
+
+3)Why are stacks appropriate for this problem?
+Answer3:Because in Stack , top element is the element that first came out.We can reach the last step using stack.
+
+4)Found the time complexity of each methods bellow: Method Time Complexity Explanation push() ? ? pop() ? ? peek() ? ? visit() ? (worst Case) ? goBack() ? ? goForward() ? ?
+Answer4:
+push()---> O(1)  -links to the top and update top without traversing it
+pop()--->O(1)    -it removes top element
+peek()--->O(1)   -it return top element
+visit()--->(worst Case)  O(n)  -Pushing currentPage and updating currentPage take $O(1)$, but clearStack(forwardStack) pops all $n$ elements currently in forwardStack in the worst case.
+goBack()--->O(1) -Checks isEmpty(), pushes currentPage onto forwardStack, and pops from backStack—each a single O(1) operation.
+goForward()--->O(1) -Checks isEmpty(), pushes currentPage onto backStack, and pops from forwardStack—each a single O(1) operation.

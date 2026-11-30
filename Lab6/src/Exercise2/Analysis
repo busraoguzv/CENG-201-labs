@@ -1,0 +1,91 @@
+HOMEWORK:
+A university system stores student IDs and performs several operations on them. Consider the following four data structures:
+Singly Linked List
+Doubly Linked List
+Stack (implemented using a linked list)
+Queue (implemented using a linked list)
+Assume the following conditions:
+A linked list maintains a reference to its head.
+A doubly linked list maintains references to both head and tail.
+A stack maintains a reference to its top.
+A queue maintains references to both front and rear.
+All structures initially contain \(n\) elements.
+Each operation is performed individually.
+A. Operation complexity analysis:
+Complete the following table. Write the time complexity of each operation.
+
+Operation	                Singly Linked List	    Doubly Linked List	    Stack	    Queue
+Insert at beginning	                O(1)	                O(1)	          O(1)       O(1)
+Insert at end	                    O(n)                    O(1)	          O(n)       O(1)
+Delete from beginning	            O(1)                    O(1)	          O(1)       O(1)
+Delete from end	                    O(n)                    O(1)              O(n)       O(1)
+Access the middle element	        O(n)                    O(n)	          O(n)       O(n)
+Search for a value	                O(n)                    O(n)	          O(n)       O(n)
+Peek at first/top element	        O(1)                    O(1)	          O(1)	     O(1)
+
+B. Analyze the following scenarios:
+For each scenario, identify the most appropriate data structure and explain why.
+Scenario 1:
+*A system frequently inserts new elements at the beginning and deletes elements from the beginning.
+Which data structure would you choose?
+--->I would choose stack because both operations occur at one end (top).
+
+*What is the complexity of both operations?
+--->Time complexity for adding new elements at the begining is O(1) and deleting is O(1) time.
+
+Scenario 2:
+*A music playlist allows users to move both forward and backward through songs. The system frequently removes the last song.
+Which data structure would you choose?
+--->I would choose Doubly Linked List for this scenario because we have head and tail and each node stores next and prev in the doubly linked list.
+
+*Why is a doubly linked list more suitable than a singly linked list?
+--->Because doubly has next and prev pointers and it allows backward and forward traversing.Direct O(1) access to the node immediately before tail when removing the last song.
+
+*What is the complexity of deleting the last element in each structure?
+-For doubly linked list-->O(1)
+-For singly linked list-->O(n)
+
+Scenario 3:
+A printer receives printing requests. The first document submitted must be printed first.
+*Which data structure should be used?
+--->We should use queue.
+
+*What are the complexities of insertion and deletion?
+-->For insertion it takes O(1) time because we know rear.
+-->For deletion it takes O(1) time because we know front.
+
+*Why would a stack be inappropriate?
+--->In stack ,first in last out so first document will be printed last
+
+C. Analyze the sequence:
+Consider a singly linked list: (Head)10 → 20 → 30 → 40 → 50 → null
+There is no tail pointer for this exercise!!
+The following operations are performed sequentially:
+Insert 5 at the beginning.ü
+-->O(1)
+
+Insert 60 at the end.
+-->O(n)
+
+Delete the node containing 30.
+-->O(n)
+
+Search for 40.
+-->O(n)
+
+Delete the last node.
+-->O(n)
+
+Access the middle element.
+-->O(n)
+
+Answer the questions:
+a. Determine the time complexity of each operation.
+
+b. Which operation requires traversing the list?
+--->inserting at the last ,searching,deleting the last node,accesing the middle element.
+
+c. How would the complexity of deleting the last node change if this were a doubly linked list with both head and tail references?
+--->It will be O(1) because tail points directly to the last node.
+d. If the list contains 10,000 elements instead of 5, which operations become significantly more expensive?
+--->inserting at the last ,searching,deleting the last node,accesing the middle element will become significantly more expensive because of the O(n) time complexity.
