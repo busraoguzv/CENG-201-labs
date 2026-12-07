@@ -1,0 +1,11 @@
+1)What would happen if we placed queue2.enqueue(value) before the recursive call?
+------
+The elements would be copied to queue2 in the original order so the queue would not be reversed.
+Because first calling dequeue tehn store it then enqueue it into queue2,then call dequeue for second element and enqueue it into queue2.
+This moves itwms from queue1 to queue2 in original order.
+
+2)What is the time complexity?
+------
+The time complexity is O(n) because there are n elements in queue1.
+reverseQueue runs once for each of the n elements plus one base-case check when queue1 becomes empty.----->n+1 calls
+Each call performs O(1) time for isEmpty(),dequeue() and enqueue().Total time is O(n).
