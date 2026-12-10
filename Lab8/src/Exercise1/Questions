@@ -1,0 +1,19 @@
+QUESTIONS:
+
+Operation                            Time Complexity
+Merge Sort                              O(nlogn)
+Examining consecutive groups            O(n)
+
+Why is Merge Sort O(n log n)?
+-Merge Sort splits the array into two halves again and again until
+each piece has only 1 element.This makes about log_2n levels.
+On each level,merge puts the pieces back together.
+All pieces on one level have at most n items together.
+Merging them takes O(n) time.
+
+Why is examining the groups O(n)?
+-After sorting, the loop checks groups of size m from i=0 to n-m.
+This is most n-m+1 steps,which is O(n).
+In each step,it only substracts two numbers (arr[i+m-1]-arr[i])
+and checks if it is smaller.This takes O(1) time.
+Total time is in each steps O(n) and O(1) gives O(n) time.
