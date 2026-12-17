@@ -79,7 +79,7 @@ public class ChocolateDistribution {
 
         // Step 5: Examine every consecutive group of m packets.
         // Use a for loop from i = 0 to i <= n - m.
-        for(int i=0;i<n-m;i++){
+        for(int i=0;i<=n-m;i++){
             //Calculate the difference between the
             //last and first elements of the current group.
             int currentDiff=arr[i+m-1]-arr[i];
