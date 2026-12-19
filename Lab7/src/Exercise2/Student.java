@@ -2,9 +2,9 @@ package Exercise2;
 
 class Student {
     //create the attributes
-     int studentId;
-     String name;
-     int grade;
+    int studentId;
+    String name;
+    int grade;
 
     public Student(int studentId, String name, int grade) {
         this.studentId=studentId;

@@ -69,9 +69,16 @@ public class StudentDoublyList {
         while (curr != null && curr.data.studentId != studentId) {
             curr=curr.next;
         }
+        //Return true if deleted, false otherwise.
+        if(curr==null){
+            return false;
+        }
         //If the node is the head, update head.
         if(curr==head){
             head=curr.next;
+            if(head!=null){
+                head.prev=null;
+            }
         }else{
             //Otherwise, connect its previous node to its next node.
             curr.prev.next=curr.next;
@@ -79,13 +86,12 @@ public class StudentDoublyList {
         //If the node is the tail, update tail.
         if(curr==tail){
             tail=curr.prev;
+            if(tail!=null){
+                tail.next=null;
+            }
         }else{
             //Otherwise, update the next node's prev reference.
             curr.next.prev=curr.prev;
-        }
-        //Return true if deleted, false otherwise.
-        if(curr==null){
-            return false;
         }
         return true;
     }
@@ -122,37 +128,34 @@ public class StudentDoublyList {
             }
             //Move to the next node and repeat.
         }
-
-
-
     }
 
     //Implement Insertion Sort (iterative).
     public void insertionSort() {
         if (head == null || head.next == null) {
                 return;
-            }
-            //Start from the second node.
-            Node current = head.next;
-            while (current != null) {
-                //Store the current student's information.
-                Student key = current.data;
-                Node prevNode = current.prev;
-                //Compare the current grade with previous grades.
-                while (prevNode != null && prevNode.data.grade > key.grade) {
-                    //Swap the datas of each students
-                    prevNode.next.data = prevNode.data;
-                    prevNode = prevNode.prev;
-                }
-                if (prevNode == null) {
-                    head.data = key;
-                } else {
-                    prevNode.next.data = key;
-                }
-                current = current.next;
-            }
-            //Continue until the end of the list.
         }
+        //Start from the second node.
+        Node current = head.next;
+        while (current != null) {
+            //Store the current student's information.
+            Student key = current.data;
+            Node prevNode = current.prev;
+            //Compare the current grade with previous grades.
+            while (prevNode != null && prevNode.data.grade > key.grade) {
+                //Swap the datas of each students
+                prevNode.next.data = prevNode.data;
+                prevNode = prevNode.prev;
+            }
+            if (prevNode == null) {
+                head.data = key;
+            } else {
+                prevNode.next.data = key;
+            }
+            current = current.next;
+        }
+        //Continue until the end of the list.
+    }
 }
 
 
